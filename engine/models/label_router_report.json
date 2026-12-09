@@ -1,0 +1,24 @@
+{
+  "version": "selfcheck-label-router-v0.1",
+  "samples": 56,
+  "labels": [
+    "absolute_claim",
+    "certificate_inconsistency",
+    "certification_misleading",
+    "guarantee_claim",
+    "language_mismatch",
+    "medical_claim",
+    "safety_info_missing",
+    "symbol_missing"
+  ],
+  "label_counts": {
+    "certificate_inconsistency": 12,
+    "safety_info_missing": 14,
+    "language_mismatch": 5,
+    "certification_misleading": 12,
+    "symbol_missing": 7,
+    "absolute_claim": 3,
+    "medical_claim": 2,
+    "guarantee_claim": 1
+  }
+}

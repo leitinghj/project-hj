@@ -1,0 +1,1584 @@
+ruleset: EU-3C-2026.12
+generated_at: '2026-12-02'
+rules:
+- rule_id: EU-GPSR-001
+  group: A. GPSR 通用产品安全
+  name: 欧盟负责人信息缺失
+  regulation: GPSR (EU) 2023/988
+  clause: 第三章 经济运营者义务
+  clause_text: 投放欧盟市场的产品，须在产品或包装、随附文件上标明欧盟负责人的名称、地址与联系方式。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0988
+  version: EU 2023/988
+  effective_from: '2024-12-13'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: field_missing
+    fields:
+    - eu_rep_name
+    - eu_rep_address
+    - eu_rep_contact
+    scope:
+    - listing
+    - packaging
+    - manual
+  fix_template: 在 listing、包装与说明书补充欧盟负责人信息块（名称 + 地址 + 邮箱/电话），并与后台信息保持一致
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: 条款号与原文提交前按 EUR-Lex 核验
+- rule_id: EU-GPSR-002
+  group: A. GPSR 通用产品安全
+  name: 制造商名称与地址缺失
+  regulation: GPSR (EU) 2023/988
+  clause: 第三章 经济运营者义务
+  clause_text: 产品须标明制造商的名称、注册商号或注册商标及可联系的地址。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0988
+  version: EU 2023/988
+  effective_from: '2024-12-13'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: field_missing
+    fields:
+    - manufacturer_name
+    - manufacturer_address
+    scope:
+    - listing
+    - packaging
+    - manual
+  fix_template: 在包装与说明书补齐制造商名称与地址；为欧盟外制造商时同时标注欧盟负责人
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-GPSR-003
+  group: A. GPSR 通用产品安全
+  name: 安全警示与使用说明缺失
+  regulation: GPSR (EU) 2023/988
+  clause: 第二章 一般安全要求
+  clause_text: 产品须以消费者易于理解的方式提供安全使用、警告与注意事项信息。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0988
+  version: EU 2023/988
+  effective_from: '2024-12-13'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: keyword_missing
+    keywords:
+    - 警告
+    - 注意
+    - 请勿
+    - 远离火源
+    - 高温
+    scope:
+    - manual
+    - listing
+    - packaging
+  fix_template: 按产品风险补充安全警示（高温、短路、儿童接触、充电限制等），并在主图/五点描述突出展示
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-GPSR-004
+  group: A. GPSR 通用产品安全
+  name: 说明书语言不符合目标市场要求
+  regulation: GPSR (EU) 2023/988
+  clause: 第二章 一般安全要求
+  clause_text: 安全信息与说明书须使用产品投放市场成员国的官方语言，且易于理解。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0988
+  version: EU 2023/988
+  effective_from: '2024-12-13'
+  market: 欧盟/德国/法国
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: document_language
+    required:
+    - DE
+    - FR
+    - IT
+    - ES
+    - EN
+    scope:
+    - manual
+    - package_insert
+  fix_template: 提供目标市场官方语言版本说明书；至少覆盖 DE/FR/IT/ES，多语言可合并排版
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-GPSR-005
+  group: A. GPSR 通用产品安全
+  name: 产品型号/批次标识缺失
+  regulation: GPSR (EU) 2023/988
+  clause: 第二章 一般安全要求
+  clause_text: 产品须带有可识别其型号、批次或序列号的信息，以保证可追溯性。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0988
+  version: EU 2023/988
+  effective_from: '2024-12-13'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: field_missing
+    fields:
+    - model_no
+    - batch_no
+    scope:
+    - product_label
+    - packaging
+    - listing
+  fix_template: 在机身铭牌、包装与 listing 参数中统一标注型号与批次号
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-GPSR-006
+  group: A. GPSR 通用产品安全
+  name: 技术文件与符合性信息不完整
+  regulation: GPSR (EU) 2023/988
+  clause: 第四章 技术文件与追溯
+  clause_text: 制造商须保存技术文件与符合性相关信息，并在监管要求时提供。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0988
+  version: EU 2023/988
+  effective_from: '2024-12-13'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: document_missing
+    documents:
+    - technical_file
+    - conformity_info
+    scope:
+    - supplier_docs
+  fix_template: 向供应商收集并归档技术文件（电路图、BOM、测试报告、DoC），建立型号-文件映射
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-GPSR-007
+  group: A. GPSR 通用产品安全
+  name: 召回与安全沟通渠道缺失
+  regulation: GPSR (EU) 2023/988
+  clause: 第五章 召回与安全信息
+  clause_text: 经营者须提供召回与安全信息沟通渠道，配合安全预警与召回。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R0988
+  version: EU 2023/988
+  effective_from: '2024-12-13'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: hint
+  detect_logic:
+    type: field_missing
+    fields:
+    - safety_contact
+    - recall_notice_url
+    scope:
+    - listing
+    - manual
+    - website
+  fix_template: 在详情页与说明书增加安全联系邮箱/网页，保留召回公告入口
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-CE-001
+  group: B. CE 标志与符合性
+  name: CE 标志缺失
+  regulation: CE 标志规则（Decision 768/2008/EC 附件 II）
+  clause: 附件 II 符合性标志
+  clause_text: 适用 CE 标志的产品在投放市场前须加贴 CE 标志，表明符合适用欧盟协调法规。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008D0768
+  version: Decision 768/2008/EC
+  effective_from: 按适用指令
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: image_logo
+    target: ce_mark
+    required: true
+    scope:
+    - product
+    - packaging
+    - manual
+  fix_template: 在产品铭牌/包装/说明书加贴合规 CE 标志，并确保技术文件支持
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-CE-002
+  group: B. CE 标志与符合性
+  name: CE 标志尺寸小于 5mm
+  regulation: CE 标志规则（Decision 768/2008/EC 附件 II）
+  clause: 附件 II 符合性标志
+  clause_text: CE 标志各字母高度须不小于 5mm；小件产品可例外但须清晰可辨。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008D0768
+  version: Decision 768/2008/EC
+  effective_from: 按适用指令
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: image_logo_size
+    target: ce_mark
+    min_height_mm: 5
+    scope:
+    - product
+    - packaging
+  fix_template: 放大 CE 标志至字母高度 ≥5mm；小件产品在包装上标注并保持清晰
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-CE-003
+  group: B. CE 标志与符合性
+  name: CE 标志不清晰或被遮挡
+  regulation: CE 标志规则（Decision 768/2008/EC 附件 II）
+  clause: 附件 II 符合性标志
+  clause_text: CE 标志须清晰可见、牢固、不易磨损，不得被其他标记遮挡。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008D0768
+  version: Decision 768/2008/EC
+  effective_from: 按适用指令
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: image_quality
+    target: ce_mark
+    checks:
+    - visible
+    - not_obscured
+    - not_blurred
+    scope:
+    - main_image
+    - package
+  fix_template: 调整主图与包装拍摄角度，确保 CE 标志清晰完整、不被贴纸或文字覆盖
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-CE-004
+  group: B. CE 标志与符合性
+  name: 欧盟符合性声明（DoC）缺失
+  regulation: CE 标志规则（Decision 768/2008/EC 附件 II）
+  clause: 附件 III 符合性声明
+  clause_text: 制造商须起草并签署欧盟符合性声明，随产品提供或在说明书中给出获取方式。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008D0768
+  version: Decision 768/2008/EC
+  effective_from: 按适用指令
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: document_missing
+    documents:
+    - eu_declaration_of_conformity
+    scope:
+    - supplier_docs
+    - manual
+  fix_template: 向供应商索取 DoC，并在说明书/详情页提供获取方式；建立 DoC 归档
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-CE-005
+  group: B. CE 标志与符合性
+  name: DoC 要素不完整
+  regulation: CE 标志规则（Decision 768/2008/EC 附件 III）
+  clause: 附件 III 符合性声明
+  clause_text: DoC 须包含产品标识、制造商信息、适用指令清单、协调标准、授权代表与签署信息。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008D0768
+  version: Decision 768/2008/EC
+  effective_from: 按适用指令
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: document_fields
+    document: eu_declaration_of_conformity
+    required:
+    - product_id
+    - manufacturer
+    - directives
+    - standards
+    - representative
+    - signature
+  fix_template: 按附件 III 模板补齐 DoC 要素，确保指令与标准清单覆盖实际产品
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-CE-006
+  group: B. CE 标志与符合性
+  name: 非 CE 适用产品误标 CE
+  regulation: CE 标志规则（Decision 768/2008/EC）
+  clause: 适用范围
+  clause_text: CE 标志仅适用于受特定欧盟协调法规约束的产品，不得对非适用产品标注。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008D0768
+  version: Decision 768/2008/EC
+  effective_from: 按适用指令
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: logic_check
+    condition: product_not_in_ce_scope
+    forbidden_mark: ce_mark
+    scope:
+    - product
+    - packaging
+    - listing
+  fix_template: 核对产品适用指令清单，非适用产品移除 CE 标志，避免误导
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-LVD-001
+  group: C. LVD / EMC / RED
+  name: 铭牌额定参数缺失
+  regulation: 低电压指令 2014/35/EU
+  clause: 第 6 条 技术文件与标记
+  clause_text: 电气产品须标注额定电压、功率/电流、型号与制造商等参数。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0035
+  version: 2014/35/EU
+  effective_from: '2016-04-20'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（含电池）
+  priority: high
+  detect_logic:
+    type: field_missing
+    fields:
+    - rated_voltage
+    - rated_power
+    - model_no
+    - manufacturer
+    scope:
+    - product_label
+    - packaging
+    - listing
+  fix_template: 在铭牌与 listing 参数表补齐额定电压、功率/电流、型号与制造商
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-LVD-002
+  group: C. LVD / EMC / RED
+  name: 电气安全说明与警示缺失
+  regulation: 低电压指令 2014/35/EU
+  clause: 第 5 条 安全目标
+  clause_text: 产品须提供电气安全使用说明，包括接线、接地、过载与防护要求。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0035
+  version: 2014/35/EU
+  effective_from: '2016-04-20'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（含电池）
+  priority: high
+  detect_logic:
+    type: keyword_missing
+    keywords:
+    - 接地
+    - 过载
+    - 防水
+    - 请勿拆卸
+    - 额定电压
+    scope:
+    - manual
+  fix_template: 补充电气安全章节：接线示意图、接地要求、过载保护与拆解警告
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-LVD-003
+  group: C. LVD / EMC / RED
+  name: 关键安全元器件无符合性证据
+  regulation: 低电压指令 2014/35/EU
+  clause: 第 6 条 技术文件
+  clause_text: 技术文件须包含关键安全元器件清单及其符合性证据（如认证证书）。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0035
+  version: 2014/35/EU
+  effective_from: '2016-04-20'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（含电池）
+  priority: hint
+  detect_logic:
+    type: document_missing
+    documents:
+    - component_certificates
+    - bom
+    scope:
+    - supplier_docs
+  fix_template: 建立关键元器件 BOM 与证书映射（电源、适配器、电池、保险丝等）
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-EMC-001
+  group: C. LVD / EMC / RED
+  name: EMC 符合性声明/测试报告缺失
+  regulation: 电磁兼容指令 2014/30/EU
+  clause: 第 6 条 技术文件
+  clause_text: 设备须符合 EMC 要求，技术文件包含测试报告与符合性声明。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0030
+  version: 2014/30/EU
+  effective_from: '2016-04-20'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: document_missing
+    documents:
+    - emc_test_report
+    - emc_doc
+    scope:
+    - supplier_docs
+  fix_template: 向供应商索取 EMC 测试报告与 DoC，核对型号与报告一致
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-EMC-002
+  group: C. LVD / EMC / RED
+  name: 安装与抗干扰说明缺失
+  regulation: 电磁兼容指令 2014/30/EU
+  clause: 第 7 条 使用者信息
+  clause_text: 说明书须提供安装、使用与抗干扰相关信息，确保预期电磁环境下正常工作。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0030
+  version: 2014/30/EU
+  effective_from: '2016-04-20'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: hint
+  detect_logic:
+    type: keyword_missing
+    keywords:
+    - 干扰
+    - 屏蔽
+    - 安装距离
+    - 远离
+    scope:
+    - manual
+  fix_template: 在说明书中增加抗干扰安装建议（与路由器/家电的间距、屏蔽线缆等）
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-RED-001
+  group: C. LVD / EMC / RED
+  name: 无线设备频段与最大功率未标注
+  regulation: 无线电设备指令 2014/53/EU
+  clause: 第 10 条 标记与说明书
+  clause_text: 无线电设备须在包装或说明书中标注工作频段与最大射频功率。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0053
+  version: 2014/53/EU
+  effective_from: '2016-06-13'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（无线）
+  priority: high
+  detect_logic:
+    type: field_missing
+    fields:
+    - frequency_bands
+    - max_rf_power
+    scope:
+    - packaging
+    - manual
+    - listing
+  fix_template: 在包装与说明书补充工作频段与最大射频功率；listing 参数同步
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-RED-002
+  group: C. LVD / EMC / RED
+  name: 射频暴露距离说明缺失
+  regulation: 无线电设备指令 2014/53/EU
+  clause: 第 10 条 说明书要求
+  clause_text: 说明书须给出确保符合射频暴露限值的使用距离与安装要求。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0053
+  version: 2014/53/EU
+  effective_from: '2016-06-13'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（无线）
+  priority: hint
+  detect_logic:
+    type: keyword_missing
+    keywords:
+    - 射频暴露
+    - 距离
+    - 20cm
+    - SAR
+    scope:
+    - manual
+  fix_template: 补充射频暴露说明：建议使用距离（如 ≥20cm）与安装位置
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-EMC-003
+  group: C. LVD / EMC / RED
+  name: 无线充电器共存与干扰信息缺失
+  regulation: 电磁兼容指令 2014/30/EU
+  clause: 第 7 条 使用者信息
+  clause_text: 无线充电设备须说明与其他无线设备的共存与干扰注意事项。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32014L0030
+  version: 2014/30/EU
+  effective_from: '2016-04-20'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（无线充电）
+  priority: hint
+  detect_logic:
+    type: keyword_missing
+    keywords:
+    - 无线充电
+    - 共存
+    - 干扰
+    - 金属异物
+    scope:
+    - manual
+    - listing
+  fix_template: 补充无线充电共存说明：避免金属异物、与银行卡/植入器械保持距离
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-ROHS-001
+  group: D. RoHS 有害物质
+  name: RoHS 符合性声明缺失
+  regulation: RoHS 指令 2011/65/EU
+  clause: 第 4 条 限制物质
+  clause_text: 电子电气设备须符合 RoHS 有害物质限制要求，并提供符合性证据。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0065
+  version: 2011/65/EU
+  effective_from: '2013-01-02'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: document_missing
+    documents:
+    - rohs_declaration
+    scope:
+    - supplier_docs
+  fix_template: 向供应商索取 RoHS 符合性声明，并与产品型号绑定归档
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-ROHS-002
+  group: D. RoHS 有害物质
+  name: 均质材料有害物质超限
+  regulation: RoHS 指令 2011/65/EU
+  clause: 第 4 条 限制物质
+  clause_text: 铅、汞、镉、六价铬、多溴联苯、多溴二苯醚等含量不得超过限值。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0065
+  version: 2011/65/EU
+  effective_from: '2013-01-02'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: document_missing
+    documents:
+    - rohs_test_report
+    scope:
+    - supplier_docs
+    note: 以第三方检测报告为准
+  fix_template: 要求供应商提供均质材料检测报告；无报告产品提示送检
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: 涉及检测，仅提示不裁定
+- rule_id: EU-ROHS-003
+  group: D. RoHS 有害物质
+  name: RoHS 豁免条款引用缺失或过期
+  regulation: RoHS 指令 2011/65/EU
+  clause: 附件 III/IV 豁免
+  clause_text: 使用豁免条款时，须在技术文件中引用对应豁免条目并确认其有效期。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0065
+  version: 2011/65/EU
+  effective_from: '2013-01-02'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: hint
+  detect_logic:
+    type: document_fields
+    document: rohs_declaration
+    required:
+    - exemption_ref
+    - expiry_date
+  fix_template: 核对豁免条目与有效期；豁免到期前完成替代方案评估
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-ROHS-004
+  group: D. RoHS 有害物质
+  name: 供应商 RoHS 检测报告缺失
+  regulation: RoHS 指令 2011/65/EU
+  clause: 第 6 条 技术文件
+  clause_text: 技术文件须包含供应链 RoHS 检测报告与材料声明。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011L0065
+  version: 2011/65/EU
+  effective_from: '2013-01-02'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: document_missing
+    documents:
+    - supplier_rohs_report
+    - material_declaration
+    scope:
+    - supplier_docs
+  fix_template: 建立供应商报告收集清单（按物料/型号），缺报告物料标记风险
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-REACH-001
+  group: E. REACH 化学法规
+  name: SVHC 含量超 0.1% 未披露
+  regulation: REACH (EC) 1907/2006
+  clause: 第 33 条 信息传递
+  clause_text: 物品中 SVHC 含量超过 0.1%（重量比）时，须向接收方提供安全使用信息。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1907
+  version: (EC) 1907/2006
+  effective_from: '2007-06-01'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: document_missing
+    documents:
+    - svhc_declaration
+    scope:
+    - supplier_docs
+    - listing
+  fix_template: 向供应商索取 SVHC 声明；含 SVHC 的产品在详情页/说明书披露物质名称
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-REACH-002
+  group: E. REACH 化学法规
+  name: SCIP 数据库通报号缺失
+  regulation: REACH (EC) 1907/2006
+  clause: 第 9 条 SCIP 通报（废物框架指令）
+  clause_text: 含 SVHC 的物品在投放欧盟市场前须向 ECHA SCIP 数据库提交通报。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1907
+  version: (EC) 1907/2006
+  effective_from: '2021-01-05'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: hint
+  detect_logic:
+    type: field_missing
+    fields:
+    - scip_number
+    scope:
+    - supplier_docs
+  fix_template: 向供应商收集 SCIP 通报号；未通报的含 SVHC 产品提示补报
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-REACH-003
+  group: E. REACH 化学法规
+  name: 安全使用说明/暴露场景缺失
+  regulation: REACH (EC) 1907/2006
+  clause: 第 31/33 条 信息传递
+  clause_text: 根据物质风险提供安全使用说明（SDS 或暴露场景），并随供应链传递。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1907
+  version: (EC) 1907/2006
+  effective_from: '2007-06-01'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: hint
+  detect_logic:
+    type: document_missing
+    documents:
+    - sds
+    - exposure_scenario
+    scope:
+    - supplier_docs
+  fix_template: 收集 SDS/暴露场景，并在说明书中体现相关安全使用要求
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-REACH-004
+  group: E. REACH 化学法规
+  name: 附件 XVII 限制物质核查缺失
+  regulation: REACH (EC) 1907/2006
+  clause: 附件 XVII 限制清单
+  clause_text: 产品材料不得含有附件 XVII 限制清单中超出限值的物质。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32006R1907
+  version: (EC) 1907/2006
+  effective_from: '2007-06-01'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: document_missing
+    documents:
+    - reach_restricted_substances_check
+    scope:
+    - supplier_docs
+  fix_template: 按附件 XVII 清单（如邻苯、PAHs、镍释放）逐项核查供应商声明
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-WEEE-001
+  group: F. WEEE 电子废弃物
+  name: 打叉带轮垃圾桶标志缺失
+  regulation: WEEE 指令 2012/19/EU
+  clause: 附件 IV 标志
+  clause_text: 电子电气设备须标注打叉带轮垃圾桶标志，提示不得作为未分类生活垃圾处理。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0019
+  version: 2012/19/EU
+  effective_from: '2014-02-14'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: image_logo
+    target: weee_crossed_out_bin
+    required: true
+    scope:
+    - product
+    - packaging
+    - manual
+  fix_template: 在产品/包装/说明书加贴打叉带轮垃圾桶标志，确保清晰可见
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-WEEE-002
+  group: F. WEEE 电子废弃物
+  name: WEEE 生产者注册号缺失
+  regulation: WEEE 指令 2012/19/EU
+  clause: 第 16 条 生产者注册
+  clause_text: 生产者须在成员国完成 WEEE 注册并承担回收责任，注册号应在需要时提供。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0019
+  version: 2012/19/EU
+  effective_from: '2014-02-14'
+  market: 欧盟/德国/法国
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: field_missing
+    fields:
+    - weee_registration_no
+    scope:
+    - supplier_docs
+    - listing
+  fix_template: 向供应商/生产者索取各国 WEEE 注册号，建立国家-注册号台账
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-WEEE-003
+  group: F. WEEE 电子废弃物
+  name: WEEE 标志不符合 EN 50419
+  regulation: WEEE 指令 2012/19/EU
+  clause: 附件 IV / EN 50419
+  clause_text: WEEE 标志须符合 EN 50419 的图形、比例与位置要求（含横杠标识）。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0019
+  version: 2012/19/EU
+  effective_from: '2014-02-14'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: image_logo_spec
+    target: weee_crossed_out_bin
+    standard: EN 50419
+    scope:
+    - product
+    - packaging
+  fix_template: 按 EN 50419 重绘标志（实心横杠、正确比例），替换不合规素材
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-WEEE-004
+  group: F. WEEE 电子废弃物
+  name: 回收处置说明缺失
+  regulation: WEEE 指令 2012/19/EU
+  clause: 第 14 条 使用者信息
+  clause_text: 说明书须告知使用者如何回收处置废弃设备及回收体系信息。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012L0019
+  version: 2012/19/EU
+  effective_from: '2014-02-14'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: hint
+  detect_logic:
+    type: keyword_missing
+    keywords:
+    - 回收
+    - 废弃
+    - WEEE
+    - 垃圾分类
+    scope:
+    - manual
+    - listing
+  fix_template: 在说明书中增加回收处置章节与当地回收点指引
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-BAT-001
+  group: G. 电池法规
+  name: 电池容量/电压标识缺失
+  regulation: 电池法规 (EU) 2023/1542
+  clause: 第 13 条 标签与标识
+  clause_text: 电池须标注容量（mAh/Ah）与额定电压等关键参数。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1542
+  version: (EU) 2023/1542
+  effective_from: '2024-02-18'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（含电池）
+  priority: high
+  detect_logic:
+    type: field_missing
+    fields:
+    - battery_capacity
+    - battery_voltage
+    scope:
+    - battery_label
+    - packaging
+    - listing
+  fix_template: 在电池本体/包装/listing 标注容量（mAh/Ah）与额定电压
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-BAT-002
+  group: G. 电池法规
+  name: 电池化学符号缺失
+  regulation: 电池法规 (EU) 2023/1542
+  clause: 第 13 条 标签与标识
+  clause_text: 电池须标注化学体系符号（如 Li-ion、LiFePO4、NiMH 等）。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1542
+  version: (EU) 2023/1542
+  effective_from: '2024-02-18'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（含电池）
+  priority: blocker
+  detect_logic:
+    type: image_logo
+    target: battery_chemistry_symbol
+    required: true
+    scope:
+    - battery_label
+    - packaging
+  fix_template: 在电池标签与包装加注化学体系符号（Li-ion 等），与实际体系一致
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-BAT-003
+  group: G. 电池法规
+  name: 电池分类收集与回收标志缺失
+  regulation: 电池法规 (EU) 2023/1542
+  clause: 第 13 条 标签与标识
+  clause_text: 电池须标注分类收集标志（打叉带轮垃圾桶）及回收要求。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1542
+  version: (EU) 2023/1542
+  effective_from: '2024-02-18'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（含电池）
+  priority: blocker
+  detect_logic:
+    type: image_logo
+    target: battery_collection_bin
+    required: true
+    scope:
+    - battery_label
+    - packaging
+    - manual
+  fix_template: 加贴电池分类收集标志，并在说明书中说明回收渠道
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-BAT-004
+  group: G. 电池法规
+  name: 电池护照/二维码信息缺失
+  regulation: 电池法规 (EU) 2023/1542
+  clause: 第 77 条 电池护照
+  clause_text: 自 2027 年 2 月 18 日起，投放市场的电池须具备可访问的电池护照（二维码）。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1542
+  version: (EU) 2023/1542
+  effective_from: '2027-02-18'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（含电池）
+  priority: hint
+  detect_logic:
+    type: field_missing
+    fields:
+    - battery_passport_qr
+    scope:
+    - battery_label
+  fix_template: 提前规划电池护照二维码与数据字段，2027-02-18 前完成上线
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: 分阶段实施，以官方时间表为准
+- rule_id: EU-BAT-005
+  group: G. 电池法规
+  name: 电池碳足迹声明缺失
+  regulation: 电池法规 (EU) 2023/1542
+  clause: 第 7 条 碳足迹
+  clause_text: 按法规实施时间表，特定电池类型须提供碳足迹声明与性能等级信息。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1542
+  version: (EU) 2023/1542
+  effective_from: 按实施时间表
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（含电池）
+  priority: hint
+  detect_logic:
+    type: document_missing
+    documents:
+    - battery_carbon_footprint
+    scope:
+    - supplier_docs
+  fix_template: 向电池供应商索取碳足迹数据，按实施时间表补充声明
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: 适用电池类型与时间以官方为准
+- rule_id: EU-BAT-006
+  group: G. 电池法规
+  name: 电池安全警示与儿童防护说明缺失
+  regulation: 电池法规 (EU) 2023/1542
+  clause: 第 13 条 安全信息
+  clause_text: 电池须提供安全使用、充电、储存与儿童防护相关警示。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R1542
+  version: (EU) 2023/1542
+  effective_from: '2024-02-18'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（含电池）
+  priority: high
+  detect_logic:
+    type: keyword_missing
+    keywords:
+    - 儿童
+    - 吞咽
+    - 过热
+    - 膨胀
+    - 请勿拆解
+    scope:
+    - manual
+    - packaging
+    - listing
+  fix_template: 补充电池安全警示：远离儿童、禁止吞咽、避免过热与机械损伤
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-PKG-001
+  group: H. 包装与 EPR
+  name: 包装材质标识缺失
+  regulation: 包装与包装废弃物法规 (EU) 2025/40
+  clause: 第 12 条 包装标识
+  clause_text: 包装须按材质标注对应标识，便于分类回收。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R0040
+  version: (EU) 2025/40
+  effective_from: '2026-08-12'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: image_logo
+    target: packaging_material_code
+    required: true
+    scope:
+    - packaging
+  fix_template: 按材质（纸/塑料/金属）加注回收标识与材质代码
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: PPWR 分阶段适用
+- rule_id: EU-PKG-002
+  group: H. 包装与 EPR
+  name: 德国 LUCID/VerpackG 注册号缺失
+  regulation: 德国包装法 VerpackG / LUCID
+  clause: 注册义务
+  clause_text: 向德国市场销售带包装商品的生产者须在 LUCID 包装登记处注册并申报包装数量。
+  source_url: https://lucid.verpackungsregister.org/
+  version: VerpackG
+  effective_from: '2022-07-01'
+  market: 德国
+  platform: 全平台
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: field_missing
+    fields:
+    - lucid_registration_no
+    scope:
+    - supplier_docs
+    - listing
+  fix_template: 在 LUCID 完成注册并取得注册号；确认包装数量申报与回收合同
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-PKG-003
+  group: H. 包装与 EPR
+  name: 法国 Triman 标志缺失
+  regulation: 法国 AGEC 法 / 包装 EPR
+  clause: Triman 标识要求
+  clause_text: 在法国销售的包装须标注 Triman 标志及分类指引。
+  source_url: https://www.ademe.fr/
+  version: AGEC
+  effective_from: '2022-01-01'
+  market: 法国
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: image_logo
+    target: triman_logo
+    required: true
+    scope:
+    - packaging
+    - listing
+  fix_template: 按法国要求加贴 Triman 标志与分类信息，更新包装设计
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-PKG-004
+  group: H. 包装与 EPR
+  name: 意大利包装环境标签缺失
+  regulation: 意大利包装标签法规
+  clause: 环境标签要求
+  clause_text: 在意大利销售的包装须标注材质与环境标签信息。
+  source_url: https://www.mase.gov.it/
+  version: 意大利包装法
+  effective_from: '2023-01-01'
+  market: 意大利
+  platform: 全平台
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: image_logo
+    target: italy_packaging_label
+    required: true
+    scope:
+    - packaging
+  fix_template: 按意大利要求补充包装环境标签（材质+回收指引）
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-EPR-001
+  group: H. 包装与 EPR
+  name: 电子电器 EPR 注册号缺失
+  regulation: 各国 EPR 生产者责任延伸法规
+  clause: 注册与申报
+  clause_text: 在欧盟成员国销售电子电气产品须完成相应 EPR 注册（如德国 ElektroG、法国 DEEE）。
+  source_url: https://eur-lex.europa.eu/
+  version: 各国 EPR
+  effective_from: 按各国规定
+  market: 欧盟/德国/法国
+  platform: 全平台
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: field_missing
+    fields:
+    - epr_registration_no
+    scope:
+    - supplier_docs
+    - listing
+  fix_template: 按销售国家逐一办理 EPR 注册，建立国家-注册号-有效期台账
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-EPR-002
+  group: H. 包装与 EPR
+  name: EPR 回收责任声明缺失
+  regulation: 各国 EPR 法规
+  clause: 回收责任
+  clause_text: 生产者须与回收体系签约并承担回收费用，相关信息应在需要时提供。
+  source_url: https://eur-lex.europa.eu/
+  version: 各国 EPR
+  effective_from: 按各国规定
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件
+  priority: hint
+  detect_logic:
+    type: document_missing
+    documents:
+    - epr_contract
+    - epr_declaration
+    scope:
+    - supplier_docs
+  fix_template: 归档 EPR 回收合同与申报凭证，确保在售期有效
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-ERP-001
+  group: I. 能效与生态设计
+  name: 能效标签缺失
+  regulation: 能效标签法规 (EU) 2017/1369
+  clause: 第 3 条 标签义务
+  clause_text: 适用能效标签的产品须在销售点展示能效标签，并向消费者提供能效信息。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1369
+  version: (EU) 2017/1369
+  effective_from: '2017-08-01'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（适用产品）
+  priority: high
+  detect_logic:
+    type: image_logo
+    target: energy_label
+    required: true
+    scope:
+    - listing
+    - packaging
+    - product
+  fix_template: 在 listing 主图与包装展示对应能效标签，参数与 EPREL 一致
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: 适用产品清单见法规附件
+- rule_id: EU-ERP-002
+  group: I. 能效与生态设计
+  name: EPREL 注册号缺失
+  regulation: 能效标签法规 (EU) 2017/1369
+  clause: 第 4 条 产品数据库
+  clause_text: 供应商须在 EPREL 数据库注册产品并提供注册号。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1369
+  version: (EU) 2017/1369
+  effective_from: '2017-08-01'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（适用产品）
+  priority: high
+  detect_logic:
+    type: field_missing
+    fields:
+    - eprel_registration_no
+    scope:
+    - supplier_docs
+    - listing
+  fix_template: 在 EPREL 完成注册，取得注册号并在 listing 中引用
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-ERP-003
+  group: I. 能效与生态设计
+  name: 能效等级/功耗信息与实际不一致
+  regulation: 能效标签法规 (EU) 2017/1369
+  clause: 第 6 条 供应商义务
+  clause_text: 供应商提供的能效等级、功耗参数须与 EPREL 备案和测试报告一致。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1369
+  version: (EU) 2017/1369
+  effective_from: '2017-08-01'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（适用产品）
+  priority: blocker
+  detect_logic:
+    type: document_consistency
+    fields:
+    - energy_class
+    - power_consumption
+    compare:
+    - listing
+    - eplrel
+    - test_report
+  fix_template: 核对 listing、标签与测试报告的能效参数，统一口径后更新
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-ERP-004
+  group: I. 能效与生态设计
+  name: 生态设计信息（待机功耗）缺失
+  regulation: 生态设计指令 2009/125/EC
+  clause: 实施措施
+  clause_text: 适用产品须满足生态设计实施措施要求，并提供待机/关机功耗等信息。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0125
+  version: 2009/125/EC
+  effective_from: 按实施措施
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（适用产品）
+  priority: hint
+  detect_logic:
+    type: field_missing
+    fields:
+    - standby_power
+    - off_mode_power
+    scope:
+    - manual
+    - listing
+  fix_template: 补充待机/关机功耗与生态设计信息，确保符合实施措施限值
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: 具体限值见产品实施条例
+- rule_id: EU-UCC-001
+  group: J. 通用充电器
+  name: 适用设备未采用 USB-C 接口
+  regulation: 通用充电器指令 (EU) 2022/2380
+  clause: 统一接口要求
+  clause_text: 特定类别设备（手机、平板、数码相机、耳机等）须配备 USB-C 充电接口。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2380
+  version: (EU) 2022/2380
+  effective_from: '2024-12-28'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（适用设备）
+  priority: high
+  detect_logic:
+    type: field_check
+    fields:
+    - charging_port
+    expected: USB-C
+    scope:
+    - product
+    - listing
+  fix_template: 核对适用设备充电接口；非 USB-C 的旧型号在过渡期内评估替换
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-UCC-002
+  group: J. 通用充电器
+  name: 充电功率/协议未标注
+  regulation: 通用充电器指令 (EU) 2022/2380
+  clause: 消费者信息
+  clause_text: 须向消费者说明支持的充电功率范围与充电协议（如 USB PD）。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2380
+  version: (EU) 2022/2380
+  effective_from: '2024-12-28'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（适用设备）
+  priority: high
+  detect_logic:
+    type: field_missing
+    fields:
+    - charging_power_range
+    - charging_protocol
+    scope:
+    - listing
+    - manual
+    - packaging
+  fix_template: 在 listing 与说明书中标注充电功率范围与协议支持
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: EU-UCC-003
+  group: J. 通用充电器
+  name: 不含充电器销售未明示
+  regulation: 通用充电器指令 (EU) 2022/2380
+  clause: 销售方式
+  clause_text: 如不随设备提供充电器，须在销售时明确告知消费者。
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022L2380
+  version: (EU) 2022/2380
+  effective_from: '2024-12-28'
+  market: 欧盟
+  platform: 全平台
+  category: 3C 电子配件（适用设备）
+  priority: hint
+  detect_logic:
+    type: field_missing
+    fields:
+    - charger_included_flag
+    scope:
+    - listing
+    - packaging
+  fix_template: 在 listing 明确标注「不含充电器」，并在包装/说明书中提示
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: AMZ-EU-001
+  group: K. Amazon 平台规则
+  name: 标题含绝对化用语
+  regulation: Amazon 商品详情页政策
+  clause: 标题与宣称规范
+  clause_text: 商品标题与五点描述不得使用 best、safest、100%、perfect 等绝对化或误导性表述。
+  source_url: https://sellercentral.amazon.com/
+  version: Amazon 政策（持续更新）
+  effective_from: 持续更新
+  market: 欧盟/德国/法国
+  platform: Amazon
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: keyword_regex
+    patterns:
+    - best\b
+    - safest
+    - 100%
+    - perfect
+    - No.1
+    - 第一
+    - 最安全
+    - 最畅销
+    scope:
+    - title
+    - bullet_points
+    - description
+  fix_template: 替换绝对化用语为可验证描述（如「通过 CE 认证」「支持 15W 快充」）
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: AMZ-EU-002
+  group: K. Amazon 平台规则
+  name: 主图非纯白底或含文字水印
+  regulation: Amazon 图片政策
+  clause: 主图规范
+  clause_text: 主图须为纯白背景，产品占图幅 85% 以上，不得包含文字、水印、边框或多余道具。
+  source_url: https://sellercentral.amazon.com/
+  version: Amazon 政策（持续更新）
+  effective_from: 持续更新
+  market: 欧盟/德国/法国
+  platform: Amazon
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: image_check
+    checks:
+    - white_background
+    - no_text
+    - no_watermark
+    - product_ratio_ge_85
+    scope:
+    - main_image
+  fix_template: 重拍/处理主图为纯白底、无文字水印，产品占比 ≥85%
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: AMZ-EU-003
+  group: K. Amazon 平台规则
+  name: Listing 未展示欧盟负责人信息
+  regulation: Amazon 欧盟合规政策
+  clause: 欧盟负责人信息展示
+  clause_text: 在欧盟销售的商品须在详情页或包装上展示欧盟负责人信息，Amazon 要求后台与详情页一致。
+  source_url: https://sellercentral.amazon.com/
+  version: Amazon 政策（持续更新）
+  effective_from: 持续更新
+  market: 欧盟
+  platform: Amazon
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: field_missing
+    fields:
+    - eu_rep_name
+    - eu_rep_address
+    - eu_rep_contact
+    scope:
+    - listing
+    - seller_central
+  fix_template: 在 Seller Central 填写欧盟负责人信息，并同步到详情页与包装
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: AMZ-EU-004
+  group: K. Amazon 平台规则
+  name: 认证标志图片失真或疑似伪造
+  regulation: Amazon 合规政策
+  clause: 认证与标志真实性
+  clause_text: 商品图片中的 CE、WEEE、电池等认证标志须真实、清晰，不得通过 PS 伪造或夸大。
+  source_url: https://sellercentral.amazon.com/
+  version: Amazon 政策（持续更新）
+  effective_from: 持续更新
+  market: 欧盟
+  platform: Amazon
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: image_check
+    checks:
+    - logo_authenticity
+    - no_excessive_editing
+    - matches_certificate
+    scope:
+    - main_image
+    - a_plus
+  fix_template: 使用真实产品实拍图；认证标志与证书一致，删除过度修图素材
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: AMZ-EU-005
+  group: K. Amazon 平台规则
+  name: Listing 缺少目标市场语言
+  regulation: Amazon 本地化政策
+  clause: 语言要求
+  clause_text: 欧盟各站点 listing 须使用当地语言，关键安全信息须可理解。
+  source_url: https://sellercentral.amazon.com/
+  version: Amazon 政策（持续更新）
+  effective_from: 持续更新
+  market: 德国/法国/意大利/西班牙
+  platform: Amazon
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: text_language
+    required:
+    - DE
+    - FR
+    - IT
+    - ES
+    scope:
+    - title
+    - bullet_points
+    - description
+    - a_plus
+  fix_template: 按站点提供本地语言版本 listing；安全信息优先本地化
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: AMZ-EU-006
+  group: K. Amazon 平台规则
+  name: 电池产品信息未标注
+  regulation: Amazon 电池产品政策
+  clause: 电池信息要求
+  clause_text: 含电池商品须在 listing 中标注电池类型、容量、数量与是否随附。
+  source_url: https://sellercentral.amazon.com/
+  version: Amazon 政策（持续更新）
+  effective_from: 持续更新
+  market: 欧盟
+  platform: Amazon
+  category: 3C 电子配件（含电池）
+  priority: high
+  detect_logic:
+    type: field_missing
+    fields:
+    - battery_type
+    - battery_capacity
+    - battery_count
+    - battery_included
+    scope:
+    - listing
+  fix_template: 在 listing 属性与五点描述补充电池类型、容量、数量与随附信息
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: AMZ-EU-007
+  group: K. Amazon 平台规则
+  name: 产品描述与证书型号不一致
+  regulation: Amazon 合规审核
+  clause: 型号一致性
+  clause_text: listing 宣称的型号、认证与提交的证书/检测报告须一致。
+  source_url: https://sellercentral.amazon.com/
+  version: Amazon 政策（持续更新）
+  effective_from: 持续更新
+  market: 欧盟
+  platform: Amazon
+  category: 3C 电子配件
+  priority: blocker
+  detect_logic:
+    type: document_consistency
+    fields:
+    - model_no
+    - certificate_model
+    compare:
+    - listing
+    - certificate
+    - test_report
+  fix_template: 核对 listing 型号与证书型号，不一致时更正或补充对应型号证书
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''
+- rule_id: AMZ-EU-008
+  group: K. Amazon 平台规则
+  name: 安全警告未突出展示
+  regulation: Amazon 商品安全政策
+  clause: 安全警告展示
+  clause_text: 涉及安全的警告须在五点描述与图片中突出展示，不得仅藏在说明书。
+  source_url: https://sellercentral.amazon.com/
+  version: Amazon 政策（持续更新）
+  effective_from: 持续更新
+  market: 欧盟
+  platform: Amazon
+  category: 3C 电子配件
+  priority: high
+  detect_logic:
+    type: keyword_missing
+    keywords:
+    - 警告
+    - 注意
+    - 儿童
+    - 高温
+    - 充电
+    scope:
+    - bullet_points
+    - main_image
+    - a_plus
+  fix_template: 在五点描述前两条与 A+ 图片中突出安全警告
+  case_refs: []
+  status: draft
+  owner: 待分配
+  note: ''

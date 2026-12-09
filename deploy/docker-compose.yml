@@ -1,0 +1,33 @@
+services:
+  engine:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.engine
+    environment:
+      RULES_PATH: /app/CrossCheck_欧盟3C规则库_v0.2_核验版.yaml
+    expose:
+      - "8090"
+
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.api
+    environment:
+      PORT: "3001"
+      RULE_ENGINE_URL: http://engine:8090
+      DATA_DIR: /app/data
+    expose:
+      - "3001"
+    depends_on:
+      - engine
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://api:3001/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api

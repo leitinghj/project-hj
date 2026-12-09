@@ -1,0 +1,2 @@
+PyYAML>=6.0
+# 仅示例引擎需要；单元测试使用标准库 unittest，无需 pytest

@@ -1,0 +1,53 @@
+{
+  "name": "crosscheck-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "build": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.crosscheck.desktop",
+    "productName": "CrossCheck",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "start-services.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../engine",
+        "to": "app/engine"
+      },
+      {
+        "from": "../apps/api",
+        "to": "app/apps/api",
+        "filter": ["dist/**", "node_modules/**", "package.json", "data/**"]
+      },
+      {
+        "from": "../apps/web",
+        "to": "app/apps/web",
+        "filter": [".next/**", "node_modules/**", "package.json", "next.config.mjs", "next-env.d.ts"]
+      },
+      {
+        "from": "../CrossCheck_欧盟3C规则库_v0.2_核验版.yaml",
+        "to": "app/CrossCheck_欧盟3C规则库_v0.2_核验版.yaml"
+      }
+    ],
+    "win": {
+      "target": ["portable"],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "CrossCheck-Portable-${version}.exe"
+    },
+    "compression": "normal"
+  }
+}

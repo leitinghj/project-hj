@@ -1,0 +1,30 @@
+# 依赖与构建产物
+node_modules/
+.next/
+dist/
+.cache/
+__pycache__/
+*.pyc
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+
+# 打包产物与缓存
+packaging/dist/
+packaging/.cache/
+engine/out/
+
+# 演示运行数据与预览截图（源码、规则库、方案书保留）
+apps/api/data/checks.json
+preview/
+preview_*/
+output/
+
+# 系统文件
+.DS_Store
+Thumbs.db

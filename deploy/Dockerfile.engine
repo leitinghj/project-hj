@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+RUN pip install --no-cache-dir PyYAML>=6.0
+
+COPY engine/ ./engine/
+COPY CrossCheck_欧盟3C规则库_v0.2_核验版.yaml ./
+
+EXPOSE 8090
+CMD ["python", "-m", "engine.api_server", "--port", "8090"]

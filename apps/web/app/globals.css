@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cc-blue: #1d5c9e;
+}
+
+html {
+  background: #f7f9fc;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #172033;
+}
+
+pre, code, textarea.code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+input, select, textarea, button {
+  outline-color: var(--cc-blue);
+}
+
+::selection {
+  background: #dbeafe;
+}
