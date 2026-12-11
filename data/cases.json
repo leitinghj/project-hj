@@ -1,0 +1,92 @@
+[
+  {
+    "case_id": "CASE-EU-GPSR-001",
+    "title": "欧盟负责人信息缺失类警报",
+    "category": "GPSR",
+    "summary": "公开来源登记的 GPSR 安全信息/欧盟负责人缺失类市场监督警报线索。",
+    "source": "EU Safety Gate",
+    "source_url": "https://ec.europa.eu/safety-gate-alerts/screen/webReport",
+    "status": "来源登记"
+  },
+  {
+    "case_id": "CASE-EU-CE-001",
+    "title": "CE 标志与符合性声明类警报",
+    "category": "CE",
+    "summary": "公开来源登记的 CE 标志、DoC 或合格评定资料缺失类警报线索。",
+    "source": "EU Safety Gate",
+    "source_url": "https://ec.europa.eu/safety-gate-alerts/screen/webReport",
+    "status": "来源登记"
+  },
+  {
+    "case_id": "CASE-EU-WEEE-001",
+    "title": "WEEE 标志与注册类警报",
+    "category": "WEEE",
+    "summary": "公开来源登记的 WEEE 打叉带轮垃圾桶标志或生产者注册缺失类警报线索。",
+    "source": "EU Safety Gate",
+    "source_url": "https://ec.europa.eu/safety-gate-alerts/screen/webReport",
+    "status": "来源登记"
+  },
+  {
+    "case_id": "CASE-EU-BAT-001",
+    "title": "电池标签与安全信息类警报",
+    "category": "Battery",
+    "summary": "公开来源登记的电池容量/化学体系/分类收集标志/安全说明缺失类警报线索。",
+    "source": "EU Safety Gate",
+    "source_url": "https://ec.europa.eu/safety-gate-alerts/screen/webReport",
+    "status": "来源登记"
+  },
+  {
+    "case_id": "CASE-DE-PKG-001",
+    "title": "德国 LUCID 包装注册义务",
+    "category": "Packaging EPR",
+    "summary": "德国包装 EPR 生产者须在 LUCID 注册并申报包装数量；官方页面明确未注册不得销售。",
+    "source": "Verpackungsregister LUCID",
+    "source_url": "https://lucid.verpackungsregister.org/",
+    "status": "官方页面已核验"
+  },
+  {
+    "case_id": "CASE-FR-PKG-001",
+    "title": "法国 Triman 包装标志要求",
+    "category": "Packaging EPR",
+    "summary": "法国包装 EPR 要求 Triman 标志与分类指引；具体适用以 ADEME 官方指南为准。",
+    "source": "ADEME",
+    "source_url": "https://www.ademe.fr/",
+    "status": "官方指南待核验"
+  },
+  {
+    "case_id": "CASE-AMZ-TITLE-001",
+    "title": "标题绝对化用语政策",
+    "category": "Amazon Policy",
+    "summary": "Amazon 商品详情页政策对绝对化、误导性宣传用语的限制说明。",
+    "source": "Amazon Seller Central",
+    "source_url": "https://sellercentral.amazon.com/help/hub/reference/external/G200390640",
+    "status": "平台政策"
+  },
+  {
+    "case_id": "CASE-AMZ-IMG-001",
+    "title": "主图规范与认证标志真实性",
+    "category": "Amazon Policy",
+    "summary": "Amazon 对主图白底、无水印、认证标志真实性的图片规范说明。",
+    "source": "Amazon Seller Central",
+    "source_url": "https://sellercentral.amazon.com/help/hub/reference/external/G200390640",
+    "status": "平台政策"
+  },
+  {
+    "case_id": "CASE-AMZ-CERT-001",
+    "title": "证书型号一致性与合规审核",
+    "category": "Amazon Policy",
+    "summary": "Amazon 合规审核要求 listing 型号、认证与提交证书/检测报告保持一致。",
+    "source": "Amazon Seller Central",
+    "source_url": "https://sellercentral.amazon.com/help/hub/reference/external/G200390640",
+    "status": "平台政策"
+  },
+  {
+    "case_id": "CASE-AI-MED-001",
+    "title": "医疗/功效宣称风险提示",
+    "category": "AI semantic",
+    "summary": "AI 语义判断识别的疾病治疗、预防、医学功效类高风险表述，需人工复核。",
+    "source": "CrossCheck AI 判断",
+    "source_url": "",
+    "status": "辅助判断"
+  }
+]

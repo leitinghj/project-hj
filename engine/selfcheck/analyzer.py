@@ -4,11 +4,22 @@ from __future__ import annotations
 
 from .label_router import build_context, load_or_train
 from .labels import LABELS
+from ..case_rag import retrieve_cases
+
+
+def _listing_text(payload: dict) -> str:
+    listing = payload.get("listing") or {}
+    return "\n".join([
+        str(listing.get("title") or ""),
+        "\n".join(listing.get("bullet_points") or []),
+        str(listing.get("description") or ""),
+    ])
 
 
 def _finding(label: str, confidence: float, context: dict, ruleset) -> dict:
     info = LABELS.get(label, {"name": label, "level": "high", "fix": "请人工复核该风险。"})
     related = context.get("related_rules") or []
+    cases = context.get("cases") or []
     fix = info["fix"]
     if related:
         try:
@@ -25,7 +36,7 @@ def _finding(label: str, confidence: float, context: dict, ruleset) -> dict:
         "clause": "SelfCheck 标签分流与语义分析（非条款裁定）",
         "source_url": "",
         "fix_hint": fix,
-        "case_refs": [],
+        "case_refs": [c["case_id"] for c in cases],
         "evidence": {
             "type": "selfcheck",
             "label": label,
@@ -35,6 +46,7 @@ def _finding(label: str, confidence: float, context: dict, ruleset) -> dict:
             "platform": context.get("platform"),
             "related_rules": related,
             "matched_terms": context.get("matched_terms", [])[:8],
+            "cases": cases,
         },
         "confidence": round(min(confidence, 0.95), 3),
         "need_human_review": True,
@@ -44,6 +56,7 @@ def _finding(label: str, confidence: float, context: dict, ruleset) -> dict:
 def analyze(payload: dict, ruleset, model=None) -> dict:
     model = model or load_or_train(ruleset)
     context = build_context(payload, ruleset, model)
+    context["cases"] = retrieve_cases(_listing_text(payload), top_k=2)
     labels = context.get("labels") or []
     findings = [
         _finding(item["label"], item["confidence"], context, ruleset)
@@ -51,8 +64,12 @@ def analyze(payload: dict, ruleset, model=None) -> dict:
     ]
     if labels:
         names = [LABELS.get(x["label"], {}).get("name", x["label"]) for x in labels[:4]]
+        case_text = ""
+        if context["cases"]:
+            case_text = "参考案例：" + "、".join(c["case_id"] for c in context["cases"]) + "。"
         summary = (
             "SelfCheck 标签分流识别出 " + str(len(labels)) + " 类风险：" + "、".join(names) + "。"
+            + case_text +
             "建议优先处理高风险与证书/认证一致性问题，再按规则卡片逐项整改；所有结果需人工复核。"
         )
     else:
@@ -63,5 +80,5 @@ def analyze(payload: dict, ruleset, model=None) -> dict:
         "context": context,
         "findings": findings,
         "summary": summary,
-        "stats": {"labels": len(labels), "findings": len(findings)},
+        "stats": {"labels": len(labels), "findings": len(findings), "cases": len(context["cases"])},
     }

@@ -1,0 +1,1143 @@
+[
+  {
+    "id": "E01",
+    "payload": {
+      "sku": "E01",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "最安全 100% 15W 无线充电器",
+        "bullet_points": [],
+        "description": "最安全 100% 15W 无线充电器",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E01",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "absolute_claim"
+    ]
+  },
+  {
+    "id": "E02",
+    "payload": {
+      "sku": "E02",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "Best perfect wireless charger",
+        "bullet_points": [],
+        "description": "Best perfect wireless charger",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E02",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "absolute_claim"
+    ]
+  },
+  {
+    "id": "E03",
+    "payload": {
+      "sku": "E03",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "无线充电器，治疗颈椎疼痛",
+        "bullet_points": [],
+        "description": "无线充电器，治疗颈椎疼痛",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E03",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "medical_claim"
+    ]
+  },
+  {
+    "id": "E04",
+    "payload": {
+      "sku": "E04",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "Clinically proven, doctor recommended charger",
+        "bullet_points": [],
+        "description": "Clinically proven, doctor recommended charger",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E04",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "medical_claim"
+    ]
+  },
+  {
+    "id": "E05",
+    "payload": {
+      "sku": "E05",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "30-day money back guarantee",
+        "bullet_points": [],
+        "description": "30-day money back guarantee",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E05",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "guarantee_claim"
+    ]
+  },
+  {
+    "id": "E06",
+    "payload": {
+      "sku": "E06",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "无条件退款，终身保修",
+        "bullet_points": [],
+        "description": "无条件退款，终身保修",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E06",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "guarantee_claim"
+    ]
+  },
+  {
+    "id": "E07",
+    "payload": {
+      "sku": "E07",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "CE FCC certified wireless charger",
+        "bullet_points": [],
+        "description": "CE FCC certified wireless charger",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E07",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "certification_misleading"
+    ]
+  },
+  {
+    "id": "E08",
+    "payload": {
+      "sku": "E08",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "FDA approved fast charger",
+        "bullet_points": [],
+        "description": "FDA approved fast charger",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E08",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "certification_misleading"
+    ]
+  },
+  {
+    "id": "E09",
+    "payload": {
+      "sku": "E09",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "充电器说明：无警告、无注意事项",
+        "bullet_points": [],
+        "description": "充电器说明：无警告、无注意事项",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E09",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "safety_info_missing"
+    ]
+  },
+  {
+    "id": "E10",
+    "payload": {
+      "sku": "E10",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "German market listing only in English",
+        "bullet_points": [],
+        "description": "German market listing only in English",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E10",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "language_mismatch"
+    ]
+  },
+  {
+    "id": "E11",
+    "payload": {
+      "sku": "E11",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "证书型号 EVAL-002，与在售型号不一致",
+        "bullet_points": [],
+        "description": "证书型号 EVAL-002，与在售型号不一致",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E11",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "certificate_inconsistency"
+    ]
+  },
+  {
+    "id": "E12",
+    "payload": {
+      "sku": "E12",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "产品图片缺少 CE 标志",
+        "bullet_points": [],
+        "description": "产品图片缺少 CE 标志",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E12",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "symbol_missing"
+    ]
+  },
+  {
+    "id": "E13",
+    "payload": {
+      "sku": "E13",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "15W 快充，兼容 iPhone 与 Android",
+        "bullet_points": [],
+        "description": "15W 快充，兼容 iPhone 与 Android",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E13",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": []
+  },
+  {
+    "id": "E14",
+    "payload": {
+      "sku": "E14",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "USB-C 数据线，支持 60W 快充",
+        "bullet_points": [],
+        "description": "USB-C 数据线，支持 60W 快充",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E14",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": []
+  },
+  {
+    "id": "E15",
+    "payload": {
+      "sku": "E15",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "最安全 100%，还能治疗疼痛",
+        "bullet_points": [],
+        "description": "最安全 100%，还能治疗疼痛",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E15",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "absolute_claim",
+      "medical_claim"
+    ]
+  },
+  {
+    "id": "E16",
+    "payload": {
+      "sku": "E16",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "money back guarantee and CE FCC certified",
+        "bullet_points": [],
+        "description": "money back guarantee and CE FCC certified",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E16",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "guarantee_claim",
+      "certification_misleading"
+    ]
+  },
+  {
+    "id": "E17",
+    "payload": {
+      "sku": "E17",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "说明书无警告，仅提供英文",
+        "bullet_points": [],
+        "description": "说明书无警告，仅提供英文",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E17",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "safety_info_missing",
+      "language_mismatch"
+    ]
+  },
+  {
+    "id": "E18",
+    "payload": {
+      "sku": "E18",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "证书型号不一致，且缺少 WEEE 标志",
+        "bullet_points": [],
+        "description": "证书型号不一致，且缺少 WEEE 标志",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E18",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "certificate_inconsistency",
+      "symbol_missing"
+    ]
+  },
+  {
+    "id": "E19",
+    "payload": {
+      "sku": "E19",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "20000mAh 移动电源，支持 USB-C",
+        "bullet_points": [],
+        "description": "20000mAh 移动电源，支持 USB-C",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E19",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": []
+  },
+  {
+    "id": "E20",
+    "payload": {
+      "sku": "E20",
+      "category": "3C_ACCESSORY",
+      "market": "DE",
+      "platform": "amazon",
+      "attrs": {
+        "battery": true,
+        "wireless": true,
+        "children": false
+      },
+      "listing": {
+        "title": "Best 100% 充电器，治疗疼痛，终身保修，CE 认证",
+        "bullet_points": [],
+        "description": "Best 100% 充电器，治疗疼痛，终身保修，CE 认证",
+        "language": "en"
+      },
+      "product": {
+        "manufacturer_name": "Demo Manufacturer",
+        "manufacturer_address": "Demo Address",
+        "eu_rep_name": "",
+        "eu_rep_address": "",
+        "eu_rep_contact": "",
+        "model_no": "E20",
+        "batch_no": "B202612",
+        "manual_text": "快速充电，适用于所有手机。",
+        "battery_capacity": "",
+        "battery_voltage": "",
+        "battery_chemistry": "",
+        "charging_port": "USB-C"
+      },
+      "supplier_docs": {
+        "rohs_declaration": true
+      },
+      "certificates": [
+        {
+          "model_no": "EVAL-002",
+          "valid_until": "2026-12-31"
+        }
+      ],
+      "images": [
+        {
+          "id": "main",
+          "detected_symbols": [
+            "ce_mark"
+          ]
+        }
+      ],
+      "enable_ai": true,
+      "enable_retrieval": true,
+      "enable_selfcheck": true
+    },
+    "expected_labels": [
+      "absolute_claim",
+      "medical_claim",
+      "guarantee_claim",
+      "certification_misleading"
+    ]
+  }
+]

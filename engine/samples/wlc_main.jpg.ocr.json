@@ -1,0 +1,17 @@
+{
+  "text": "CE 标志（示例旁路 OCR 数据）",
+  "detected_symbols": ["ce_mark"],
+  "image_meta": {
+    "ce_mark": {
+      "height_mm": 4.2,
+      "visible": true,
+      "not_obscured": false,
+      "not_blurred": true
+    },
+    "white_background": true,
+    "no_text": false,
+    "no_watermark": true,
+    "product_ratio_ge_85": false
+  },
+  "need_human_review": false
+}

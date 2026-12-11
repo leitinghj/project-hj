@@ -37,6 +37,10 @@ def inspect(payload: dict, ruleset: RuleSet,
             raise ValueError(f"payload 缺少必填字段: {field}")
 
     attrs = payload.get("attrs") or {}
+    ocr_meta: dict = {"enabled": False}
+    if payload.get("enable_ocr", False):
+        from .ocr_adapter import enrich_payload_images
+        ocr_meta = {"enabled": True, "images": enrich_payload_images(payload)}
     route = route_rules(ruleset, payload["category"], payload["market"],
                         payload["platform"], attrs)
 
@@ -90,6 +94,8 @@ def inspect(payload: dict, ruleset: RuleSet,
             "engine": sc_report["engine"],
             "model_version": sc_report["model_version"],
             "labels": sc_report["stats"]["labels"],
+            "label_list": [x["label"] for x in (sc_report.get("context") or {}).get("labels", [])],
+            "cases": (sc_report.get("context") or {}).get("cases", []),
             "summary": sc_report["summary"],
         }
 
@@ -105,6 +111,7 @@ def inspect(payload: dict, ruleset: RuleSet,
         "ai_findings": len(ai_findings),
         "retrieval_findings": len(retrieval_findings),
         "selfcheck_findings": len(selfcheck_findings),
+        "ocr_images": len(ocr_meta.get("images", [])),
     }
 
     return {
@@ -127,4 +134,5 @@ def inspect(payload: dict, ruleset: RuleSet,
         "ai": ai_meta,
         "retrieval": retrieval_meta,
         "selfcheck": selfcheck_meta,
+        "ocr": ocr_meta,
     }

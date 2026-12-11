@@ -71,20 +71,13 @@ class LabelRouter:
 
     def predict(self, text: str, threshold: float = 0.28) -> list[dict]:
         scores = self.scores(text)
-        model_items = [
-            {"label": label, "confidence": score}
-            for label, score in scores.items()
-            if score >= threshold
-        ]
-        # NB 模型 + 关键词规则合并，避免小样本训练漏掉明显风险
-        merged = {}
-        for item in model_items + keyword_label_hints(text):
+        result = []
+        # 小样本 NB 容易对正常文案过度自信：用关键词门控，NB 仅用于置信度微调
+        for item in keyword_label_hints(text):
             label = item["label"]
-            merged[label] = max(merged.get(label, 0), item["confidence"])
-        return [
-            {"label": label, "confidence": round(confidence, 4)}
-            for label, confidence in sorted(merged.items(), key=lambda x: x[1], reverse=True)
-        ]
+            confidence = max(item["confidence"], scores.get(label, 0.0))
+            result.append({"label": label, "confidence": round(min(confidence, 0.95), 4)})
+        return sorted(result, key=lambda x: x["confidence"], reverse=True)
 
     def to_dict(self) -> dict:
         return {
@@ -163,9 +156,9 @@ KEYWORD_HINTS = {
     "absolute_claim": [r"\bbest\b", r"\bsafest\b", r"\b100\s*%", r"\bperfect\b", r"最安全", r"第一", r"最畅销", r"最佳", r"顶级", r"绝对"],
     "medical_claim": [r"\bcure", r"\btreat", r"\bdiagnose", r"\bprevent", r"\bheal", r"\btherapy", r"clinically\s+proven", r"doctor\s+recommended", r"治疗", r"治愈", r"医疗", r"医生推荐", r"抗癌", r"减肥"],
     "guarantee_claim": [r"guarantee", r"money\s+back", r"worry[-\s]?free", r"保证", r"无条件", r"永久", r"终身", r"百分百"],
-    "certification_misleading": [r"\bCE\b", r"\bFCC\b", r"\bFDA\b", r"认证", r"伪造"],
+    "certification_misleading": [r"\bFCC\b", r"\bFDA\b", r"CE\s+(?:certified|approved)", r"认证", r"伪造"],
     "safety_info_missing": [r"说明书", r"警示", r"警告", r"注意事项"],
-    "language_mismatch": [r"语言", r"本地化", r"说明书语言"],
+    "language_mismatch": [r"语言", r"本地化", r"说明书语言", r"\bEnglish\b", r"\bGerman\b", r"\bDeutsch\b", r"英文", r"英语"],
     "certificate_inconsistency": [r"型号", r"证书", r"检测报告"],
     "symbol_missing": [r"标志", r"标签", r"回收"],
 }

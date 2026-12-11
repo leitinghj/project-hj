@@ -4,6 +4,7 @@ WORKDIR /app
 RUN pip install --no-cache-dir PyYAML>=6.0
 
 COPY engine/ ./engine/
+COPY data/ ./data/
 COPY CrossCheck_欧盟3C规则库_v0.2_核验版.yaml ./
 
 EXPOSE 8090
