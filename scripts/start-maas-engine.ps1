@@ -3,10 +3,10 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 $defaultUrl = "https://api.modelarts-maas.com/v2/chat/completions"
-$url = Read-Host "MaaS API 地址（直接回车使用默认：$defaultUrl）"
+$url = Read-Host "hp_9An5-v-l_XGBtOiho2X42Z6Y5Y0jkU25i7tLD8-gqCOZhqCt1f2-o9MYa8wEge54zMvfgxWG-ghn_viae4A"
 if ([string]::IsNullOrWhiteSpace($url)) { $url = $defaultUrl }
 
-$secureKey = Read-Host "请输入轮换后的 MaaS API Key（输入不会显示）" -AsSecureString
+$secureKey = Read-Host "hp_9An5-v-l_XGBtOiho2X42Z6Y5Y0jkU25i7tLD8-gqCOZhqCt1f2-o9MYa8wEge54zMvfgxWG-ghn_viae4A" -AsSecureString
 $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureKey)
 try {
     $plainKey = [Runtime.InteropServices.Marshal]::PtrToStringAuto($bstr)
@@ -24,4 +24,4 @@ Write-Host "环境变量已设置（仅当前 PowerShell 窗口有效，Key 不�
 Write-Host ("MAAS_API_URL = " + $env:MAAS_API_URL)
 Write-Host ("MAAS_MODEL   = " + $env:MAAS_MODEL)
 Write-Host "正在启动规则引擎..."
-python -m engine.api_server --port 8090
+python -m engine.api_server --port

@@ -1,6 +1,8 @@
 # CrossCheck 公网 Demo 进度快照（2026-12-11）
 
-状态：**暂停在“临时隧道不可用，待转华为云 ECS 正式部署”**
+状态：**ECS 部署准备完成，等待用户购买 ECS 公网 IP 后执行部署**
+
+> 2026-12-11 更新：已补齐 Docker 同源代理、MaaS 环境变量、数据卷、`deploy/ecs-deploy.sh` 与 `docs/ecs-quickstart.md`；不再尝试 Cloudflare quick tunnel 与 localhost.run。
 
 ## 已完成
 
